@@ -1,3 +1,4 @@
+import './lesson-identity';
 export const base = import.meta.env.BASE_URL;
 export function script(path) {
   return new Promise((resolve, reject) => {
