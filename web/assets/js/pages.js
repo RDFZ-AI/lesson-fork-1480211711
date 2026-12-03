@@ -12,7 +12,7 @@
 
   // 03 营养已独立成站，总控里这两个页面只做摘要，完整分析跳过去看
   const extLink = function (text) {
-    return '<a class="ext-banner ext-slim" href="nutrition/index.html?role=admin">' +
+    return '<a class="ext-banner ext-slim" href="../nutrition/index.html?role=admin">' +
       '<span class="eb-code">03</span><span class="eb-body"><b>' + text + '</b>' +
       '<i>完整分析在独立站点：菜品营养库 / 六维评分明细 / 缺口联动推荐 / 窗口等待</i></span>' +
       '<span class="eb-go">前往营养模块（管理视图）→</span></a>';
@@ -32,7 +32,7 @@
 
       const hero = ui.hero(d.hero);
       const extBanner =
-        '<a class="ext-banner" href="nutrition/index.html?role=admin">' +
+        '<a class="ext-banner" href="../nutrition/index.html?role=admin">' +
           '<span class="eb-code">03</span>' +
           '<span class="eb-body">' +
             '<b>学生营养 · 已拆分为独立站点</b>' +
@@ -101,7 +101,7 @@
     label: '窗口排队参考',
     icon: 'users',
     render: function (ctx) {
-      const fc = ctx.data.forecast || null;
+      const fc = ctx.data.forecast || null; // 56 窗口总控样例，独立于六窗口预测
       const wins = (fc && fc.windows) || [];
       if (!wins.length) {
         return ui.hero({
@@ -199,7 +199,7 @@
 
       const notice = ui.alert(
         '怎么来的：出餐速度取自每个窗口卖什么菜（面档慢、套餐快、水果最快），点餐量取自一卡通流水的高峰分布，' +
-        '两者代入 M/M/1 排队公式算出参考等待。换成真实的排队数据时，只要把实测结果写进 data/forecast.json，本页和推荐页都不用改代码。', { tone: 'info' });
+        '数据来源：web/data/forecast.json（56 窗口总控样例）。两者代入 M/M/1 排队公式算出参考等待。换成真实的排队数据时，只要把实测结果写进 data/forecast.json，本页和推荐页都不用改代码。', { tone: 'info' });
 
       return hero + caveat + kpis + barsPanel + tablePanel + trendPanel + notice;
     }

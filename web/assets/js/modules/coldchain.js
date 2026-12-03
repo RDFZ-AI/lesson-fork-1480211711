@@ -63,7 +63,7 @@
     const hero = ui.hero({
       eyebrow: 'CONTROL CENTER / COLD CHAIN',
       title: '冷链温控预警',
-      subtitle: 'USB 温度传感器 → 串口采集 → 移动中位数滤波 → SQLite → 本页实时监控。' +
+      subtitle: '课堂演示：读取随站发布的冷链样例 JSON。串口采集与导出脚本独立运行。' +
                 '任一冷库温度超过 ' + th.toFixed(1) + '℃ 立即报警。',
       stats: [
         { label: '当前温度', value: num(cur.celsius_smooth) + ' ℃', sub: '中位数滤波后' },
@@ -225,7 +225,7 @@
           return;
         }
         try {
-          const res = await fetch('data/coldchain.json?t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch(new URL(import.meta.env.BASE_URL === './' ? '../' : import.meta.env.BASE_URL, location.href).href + 'data/coldchain.json?t=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) return;
           const fresh = await res.json();
           P.data.coldchain = fresh;

@@ -57,7 +57,7 @@
       '<nav class="nav">' + nav + '</nav>' +
       '<div class="side-label">系统状态 · STATUS</div>' +
       '<div class="status-list">' + mods + '</div>' +
-      '<div class="side-foot">v' + esc(P.version) + ' · 静态演示版<br>数据源：data/*.json<br>' +
+      '<a class="nav-item" href="../index.html">返回首页</a><div class="side-foot">v' + esc(P.version) + ' · 静态演示版<br>数据源：data/*.json<br>' +
       '三个分模块接口已预留</div>';
   }
 
@@ -132,8 +132,9 @@
   document.addEventListener('click', function (e) {
     const a = e.target.closest('.nav-item');
     if (!a) return;
-    e.preventDefault();
     const id = a.dataset.id;
+    if (!id) return;
+    e.preventDefault();
     if (id && id !== P.currentId) P.navigate(id);
   });
 
