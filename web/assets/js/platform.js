@@ -9,7 +9,7 @@
    3) 渲染：统一 UI 组件（hero / kpi / panel / table / badge …）
    ============================================================ */
 (function (global) {
-  const DATA_FILES = ['manifest', 'overview', 'floors', 'nutrition', 'recommend', 'forecast', 'extensions', 'coldchain'];
+  const DATA_FILES = ['manifest', 'overview', 'floors', 'nutrition', 'recommend', 'forecast', 'extensions', 'coldchain', 'forecast-six'];
 
   const Platform = {
     version: '1.0.0',
@@ -30,16 +30,16 @@
       const canFetch = location.protocol === 'http:' || location.protocol === 'https:';
       if (canFetch) {
         try {
-          const res = await fetch('data/' + name + '.json', { cache: 'no-store' });
+          const res = await fetch(global.DEMO_BASE + 'data/' + name + '.json', { cache: 'no-store' });
           if (res.ok) payload = await res.json();
         } catch (e) {
           // http 下取不到就退回内联数据
         }
       }
-      if (!payload) payload = inline[name] || null;
+      if (!payload) console.error('无法加载样例数据：' + name);
       Platform.data[name] = payload;
     }
-    Platform.data._inline = JSON.stringify(inline).length > 2;
+    Platform.data._inline = false;
     return Platform.data;
   };
 

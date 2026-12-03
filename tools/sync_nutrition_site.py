@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""
-把营养模块用到的 JSON 打包成 web/nutrition/data.js（一个 window.__NUTRI__ 常量）
-
-为什么内联而不是 fetch：演示要能双击打开 html，file:// 下 fetch 会被浏览器拦
-
-用法：
-    python3 tools/sync_nutrition_site.py
-产物：
-    web/nutrition/data.js
-"""
+"""生成营养页面随站发布的样例 JSON。"""
 from __future__ import annotations
 
 import csv
@@ -17,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-OUT = WEB / "nutrition" / "data.js"
+OUT = WEB / "data" / "nutrition-site.json"
 
 FILES = ["nutrition", "recommend"]
 
@@ -58,8 +49,7 @@ def main() -> None:
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
-        "/* 由 tools/sync_nutrition_site.py 生成，请勿手改 */\n"
-        "window.__NUTRI__ = " + body + ";\n",
+        body + "\n",
         encoding="utf-8",
     )
     kb = OUT.stat().st_size / 1024
@@ -68,7 +58,7 @@ def main() -> None:
           f"推荐 {len(payload['recommend']['students'])} 条 / "
           
           f"菜品 {len(payload['dishes'])} 道）")
-    print("下一步：python3 tools/build_single_file.py")
+    print("下一步：pnpm run build")
 
 
 if __name__ == "__main__":

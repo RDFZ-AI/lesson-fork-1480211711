@@ -266,55 +266,9 @@ Plotly 的 JS 库走 CDN，网络不好时需要等几秒。首次打开尤其�
 
 ---
 
-## 十一、接入「智慧食堂总控大屏」
+## 十一、课堂演示与独立采集
 
-本模块已作为独立的第 7 个页面挂进总控大屏（`web/index.html`），导航名「冷链温控预警」。
-**没有改动任何已有页面的代码**，只做了四处登记，全部是「加一行」级别的改动：
-
-| 文件 | 改了什么 |
-| --- | --- |
-| `web/index.html` | 加一行引入 `assets/js/modules/coldchain.js` |
-| `web/assets/js/platform.js:12` | `DATA_FILES` 数组追加 `'coldchain'` |
-| `tools/sync_data_js.py:21` | `FILES` 数组追加 `"coldchain"` |
-| `web/data/manifest.json` | `nav` 加导航项、`modules` 加模块状态 |
-
-新增的两个文件：
-
-- `tools/export_coldchain.py` —— 把 `coldchain.db` 导出成 `web/data/coldchain.json`
-- `web/assets/js/modules/coldchain.js` —— 总控大屏上的「冷链温控预警」页
-
-### 数据链路
-
-```
-USB 传感器 ──串口──> 2_sensor_reader.py ──写──> coldchain.db
-                                                   │
-                                    tools/export_coldchain.py（可 --watch 常驻）
-                                                   │
-                                                   ▼
-                                        web/data/coldchain.json
-                                                   │
-                                    每 3 秒 fetch │ 局部刷新，不重载整页
-                                                   ▼
-                                        总控大屏「冷链温控预警」
-```
-
-### 启动顺序（三个终端）
-
-```bash
-# 终端 1：采集（没有硬件就 --mock）
-python coldchain/2_sensor_reader.py --mock
-
-# 终端 2：把数据库导出成网页能读的 JSON，并持续刷新
-python3 tools/export_coldchain.py --watch -i 3
-
-# 终端 3：起一个静态服务器（file:// 下浏览器不允许 fetch）
-cd web && python3 -m http.server 8600
-# 浏览器打开 http://127.0.0.1:8600/
-```
-
-> 如果只是交作业演示、不需要实时刷新，可以不起终端 2/3：
-> 跑一次 `python3 tools/export_coldchain.py`，然后直接双击 `dist/智慧食堂总控大屏.html`
-> （单文件版把 JSON 内联进了 `data.js`，`file://` 下也能看，只是不会自动更新）。
+正式演示入口及构建步骤见[根目录 README](../README.md)。大屏读取随站发布的 `web/data/coldchain.json` 脱敏样例，展示温度曲线和报警记录，不连接实时设备。采集脚本和导出脚本仍可独立运行；若要更新发布样例，应先检查脱敏，再重新构建。
 
 ### 真接硬件时要改什么
 

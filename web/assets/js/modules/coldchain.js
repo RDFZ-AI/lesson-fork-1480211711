@@ -63,7 +63,7 @@
     const hero = ui.hero({
       eyebrow: 'CONTROL CENTER / COLD CHAIN',
       title: '冷链温控预警',
-      subtitle: 'USB 温度传感器 → 串口采集 → 移动中位数滤波 → SQLite → 本页实时监控。' +
+      subtitle: 'USB 温度传感器 → 串口采集 → 移动中位数滤波 → SQLite → 课堂样例展示。' +
                 '任一冷库温度超过 ' + th.toFixed(1) + '℃ 立即报警。',
       stats: [
         { label: '当前温度', value: num(cur.celsius_smooth) + ' ℃', sub: '中位数滤波后' },
@@ -183,9 +183,7 @@
 
     /* ---- 底部说明 ---- */
     const note = ui.alert(
-      '接入说明：本页数据来自 coldchain/coldchain.db，由 tools/export_coldchain.py 每 3 秒导出一次；' +
-      '页面自身每 3 秒重新读取 data/coldchain.json。想换成真实传感器，只需把 ' +
-      'coldchain/2_sensor_reader.py 顶部的 USE_MOCK 改成 False 并填好串口号，本页无需任何改动。',
+      '课堂演示读取随站发布的脱敏样例 data/coldchain.json；串口采集与数据导出脚本独立运行，本页面不连接实时设备。',
       { tone: 'ok' });
 
     const style = '<style>' +
@@ -225,7 +223,7 @@
           return;
         }
         try {
-          const res = await fetch('data/coldchain.json?t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch(global.DEMO_BASE + 'data/coldchain.json?t=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) return;
           const fresh = await res.json();
           P.data.coldchain = fresh;

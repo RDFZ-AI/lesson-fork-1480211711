@@ -27,3 +27,7 @@ archived/traffic_before_weighted_2026-11-27/
 
 # 本地留档（不入库）
 菜谱/
+
+# 前端依赖与构建产物
+node_modules/
+dist/

@@ -12,7 +12,7 @@
 
   // 03 营养已独立成站，总控里这两个页面只做摘要，完整分析跳过去看
   const extLink = function (text) {
-    return '<a class="ext-banner ext-slim" href="nutrition/index.html?role=admin">' +
+    return '<a class="ext-banner ext-slim" href="' + window.DEMO_BASE + 'nutrition/?role=admin">' +
       '<span class="eb-code">03</span><span class="eb-body"><b>' + text + '</b>' +
       '<i>完整分析在独立站点：菜品营养库 / 六维评分明细 / 缺口联动推荐 / 窗口等待</i></span>' +
       '<span class="eb-go">前往营养模块（管理视图）→</span></a>';
@@ -32,7 +32,7 @@
 
       const hero = ui.hero(d.hero);
       const extBanner =
-        '<a class="ext-banner" href="nutrition/index.html?role=admin">' +
+        '<a class="ext-banner" href="' + window.DEMO_BASE + 'nutrition/?role=admin">' +
           '<span class="eb-code">03</span>' +
           '<span class="eb-body">' +
             '<b>学生营养 · 已拆分为独立站点</b>' +
@@ -130,7 +130,7 @@
       const hero = ui.hero({
         eyebrow: 'CONTROL CENTER / QUEUE ESTIMATE',
         title: '窗口排队参考',
-        subtitle: '本项目不部署任何现场检测设备，也没有实时排队数据。本页给的是按「窗口菜品结构 + 出餐速度 + 历史点餐量」估算的参考等待，误差较大，只用于分流建议。',
+        subtitle: '来源：web/data/forecast.json（56 窗口模拟数据）。本项目没有实时排队数据，本页给的是按「窗口菜品结构 + 出餐速度 + 历史点餐量」估算的参考等待，误差较大，只用于分流建议。',
         stats: [
           { label: 'WINDOWS', value: String(wins.length), sub: '营业窗口' },
           { label: 'FASTEST', value: fmtWait(waits[0]) + ' 分', sub: '最快窗口（估算）' },

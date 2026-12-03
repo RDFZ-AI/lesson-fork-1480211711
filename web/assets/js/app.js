@@ -54,7 +54,7 @@
       '<div><div class="brand-t">' + esc(m.title || '智慧食堂') + '</div>' +
       '<div class="brand-s">' + esc(m.subtitle || 'CONTROL CENTER') + '</div></div></div>' +
       '<div class="side-label">主导航 · NAVIGATION</div>' +
-      '<nav class="nav">' + nav + '</nav>' +
+      '<nav class="nav">' + nav + '<a class="nav-item" href="' + global.DEMO_BASE + '">返回总入口</a></nav>' +
       '<div class="side-label">系统状态 · STATUS</div>' +
       '<div class="status-list">' + mods + '</div>' +
       '<div class="side-foot">v' + esc(P.version) + ' · 静态演示版<br>数据源：data/*.json<br>' +
