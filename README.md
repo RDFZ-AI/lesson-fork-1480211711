@@ -8,6 +8,25 @@
 > 三个分模块的业务代码（排队 CV、楼层汇总、营养分析）**不在本仓库内**，由合作方按
 > `web/docs/INTERFACE.md` 分头开发，再以「写 JSON / 注册数据源 / 注册新页面」三种方式接入。
 
+## 课堂静态站点：构建与运行
+
+需要 Node.js（Vite 7 要求 Node.js 20.19+ 或 22.12+）和 pnpm 11.13.1。若尚未安装 pnpm，可先执行 `npm install -g pnpm@11.13.1`，然后在仓库根目录运行：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run build
+```
+
+产物位于 `build/`，包含 `index.html`、`dashboard/index.html`、`nutrition/index.html`、资源和 `data/`。将整个目录部署到静态服务器的根目录或任意子目录；本地可运行 `python3 -m http.server 8600 --directory build`，访问 <http://localhost:8600/>。网页只读取随站发布的脱敏演示 JSON，不需要后端、串口、SQLite 或 Python 预测服务。浏览器对 `file://` 下的模块和 JSON 请求有限制，请通过静态 HTTP 服务打开。
+
+`public/data/forecast-six.json` 来自 `traffic/output/forecast.json`（六窗口）；`public/data/forecast.json` 是大屏的 56 窗口样例。营养独立站使用 `public/data/nutrition-site.json`。更换演示数据时请维护对应文件并重新构建。`coldchain/` 的串口采集和 SQLite 监控、`traffic/` 的 Python 预测链路仍为独立工具。
+
+---
+
+## 历史单文件版本
+
+以下说明描述原有 `web/` 和 `dist/` 演示流程，与上面的 Vite 构建相互独立。
+
 ---
 
 ## 一、从这里开始

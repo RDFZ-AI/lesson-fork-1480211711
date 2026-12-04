@@ -57,7 +57,7 @@
       '<nav class="nav">' + nav + '</nav>' +
       '<div class="side-label">系统状态 · STATUS</div>' +
       '<div class="status-list">' + mods + '</div>' +
-      '<div class="side-foot">v' + esc(P.version) + ' · 静态演示版<br>数据源：data/*.json<br>' +
+      '<div class="side-foot"><a href="../index.html">← 返回首页</a><br>v' + esc(P.version) + ' · 静态演示版<br>数据源：data/*.json<br>' +
       '三个分模块接口已预留</div>';
   }
 

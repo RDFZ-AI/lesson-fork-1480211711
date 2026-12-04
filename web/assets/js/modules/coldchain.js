@@ -225,7 +225,7 @@
           return;
         }
         try {
-          const res = await fetch('data/coldchain.json?t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch((window.__DATA_BASE__ || 'data/') + 'coldchain.json?t=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) return;
           const fresh = await res.json();
           P.data.coldchain = fresh;
